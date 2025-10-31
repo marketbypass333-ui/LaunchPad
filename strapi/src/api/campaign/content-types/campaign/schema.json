@@ -1,0 +1,121 @@
+{
+  "kind": "collectionType",
+  "collectionName": "campaigns",
+  "info": {
+    "singularName": "campaign",
+    "pluralName": "campaigns",
+    "displayName": "Campaign",
+    "description": "Marketing campaigns with multiple social posts"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 255
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name"
+    },
+    "startDate": {
+      "type": "date",
+      "required": true
+    },
+    "endDate": {
+      "type": "date",
+      "required": true
+    },
+    "budget": {
+      "type": "decimal"
+    },
+    "campaignStatus": {
+      "type": "enumeration",
+      "enum": ["planning", "active", "paused", "completed", "cancelled"],
+      "default": "planning",
+      "required": true
+    },
+    "socialPosts": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::social-post.social-post",
+      "mappedBy": "campaign"
+    },
+    "team": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "plugin::users-permissions.user"
+    },
+    "owner": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "goals": {
+      "type": "json",
+      "default": {
+        "targetImpressions": 0,
+        "targetEngagement": 0,
+        "targetClicks": 0,
+        "targetConversions": 0
+      }
+    },
+    "campaignAnalytics": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::campaign-analytics.campaign-analytics",
+      "mappedBy": "campaign"
+    },
+    "tags": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::tag.tag",
+      "inversedBy": "campaigns"
+    },
+    "tenant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tenant.tenant",
+      "inversedBy": "campaigns"
+    },
+    "platforms": {
+      "type": "json",
+      "default": []
+    },
+    "targetAudience": {
+      "type": "json",
+      "default": {}
+    },
+    "abTestingConfig": {
+      "type": "json"
+    },
+    "color": {
+      "type": "string",
+      "default": "#3b82f6"
+    },
+    "thumbnail": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "priority": {
+      "type": "enumeration",
+      "enum": ["low", "medium", "high"],
+      "default": "medium"
+    },
+    "notifications": {
+      "type": "json",
+      "default": {
+        "emailNotifications": true,
+        "slackNotifications": false
+      }
+    }
+  }
+}

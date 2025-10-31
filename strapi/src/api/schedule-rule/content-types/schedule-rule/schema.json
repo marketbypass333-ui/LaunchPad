@@ -1,0 +1,77 @@
+{
+  "kind": "collectionType",
+  "collectionName": "schedule_rules",
+  "info": {
+    "singularName": "schedule-rule",
+    "pluralName": "schedule-rules",
+    "displayName": "Schedule Rule",
+    "description": "Recurring post scheduling rules"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "frequency": {
+      "type": "enumeration",
+      "enum": ["once", "daily", "weekly", "monthly", "custom"],
+      "required": true,
+      "default": "once"
+    },
+    "timezone": {
+      "type": "string",
+      "default": "UTC",
+      "required": true
+    },
+    "daysOfWeek": {
+      "type": "json",
+      "default": []
+    },
+    "daysOfMonth": {
+      "type": "json",
+      "default": []
+    },
+    "time": {
+      "type": "time",
+      "required": true
+    },
+    "startDate": {
+      "type": "date"
+    },
+    "endDate": {
+      "type": "date"
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "lastExecuted": {
+      "type": "datetime"
+    },
+    "nextExecution": {
+      "type": "datetime"
+    },
+    "tenant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tenant.tenant"
+    },
+    "cronExpression": {
+      "type": "string"
+    },
+    "maxOccurrences": {
+      "type": "integer"
+    },
+    "occurrenceCount": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}

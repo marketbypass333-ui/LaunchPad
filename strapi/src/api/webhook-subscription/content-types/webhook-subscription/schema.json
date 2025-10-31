@@ -1,0 +1,78 @@
+{
+  "kind": "collectionType",
+  "collectionName": "webhook_subscriptions",
+  "info": {
+    "singularName": "webhook-subscription",
+    "pluralName": "webhook-subscriptions",
+    "displayName": "Webhook Subscription",
+    "description": "Webhook event subscriptions"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "url": {
+      "type": "string",
+      "required": true
+    },
+    "events": {
+      "type": "json",
+      "required": true,
+      "default": []
+    },
+    "secret": {
+      "type": "password",
+      "private": true
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "headers": {
+      "type": "json",
+      "default": {}
+    },
+    "method": {
+      "type": "enumeration",
+      "enum": ["POST", "PUT", "PATCH"],
+      "default": "POST"
+    },
+    "lastTriggered": {
+      "type": "datetime"
+    },
+    "failureCount": {
+      "type": "integer",
+      "default": 0
+    },
+    "maxRetries": {
+      "type": "integer",
+      "default": 3
+    },
+    "retryDelay": {
+      "type": "integer",
+      "default": 300
+    },
+    "timeout": {
+      "type": "integer",
+      "default": 30
+    },
+    "tenant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tenant.tenant",
+      "inversedBy": "webhookSubscriptions"
+    },
+    "lastResponse": {
+      "type": "json"
+    },
+    "logs": {
+      "type": "json",
+      "default": []
+    }
+  }
+}

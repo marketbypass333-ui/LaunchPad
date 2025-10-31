@@ -1,0 +1,171 @@
+{
+  "kind": "collectionType",
+  "collectionName": "social_posts",
+  "info": {
+    "singularName": "social-post",
+    "pluralName": "social-posts",
+    "displayName": "Social Post",
+    "description": "Social media posts for multi-platform publishing"
+  },
+  "options": {
+    "draftAndPublish": true,
+    "comment": "Social media content management"
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 255,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "content": {
+      "type": "richtext",
+      "required": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "plainTextContent": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "mediaAssets": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": ["images", "videos"]
+    },
+    "platforms": {
+      "type": "json",
+      "required": true,
+      "default": []
+    },
+    "postStatus": {
+      "type": "enumeration",
+      "enum": ["draft", "scheduled", "publishing", "published", "failed", "archived"],
+      "default": "draft",
+      "required": true
+    },
+    "scheduledAt": {
+      "type": "datetime"
+    },
+    "publishedAt": {
+      "type": "datetime"
+    },
+    "timezone": {
+      "type": "string",
+      "default": "UTC"
+    },
+    "campaign": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::campaign.campaign",
+      "inversedBy": "socialPosts"
+    },
+    "author": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "approvalStatus": {
+      "type": "enumeration",
+      "enum": ["draft", "pending", "approved", "rejected", "changes_requested"],
+      "default": "draft",
+      "required": true
+    },
+    "approvers": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "plugin::users-permissions.user"
+    },
+    "tags": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::tag.tag",
+      "inversedBy": "socialPosts"
+    },
+    "postAnalytics": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::post-analytics.post-analytics",
+      "mappedBy": "socialPost"
+    },
+    "comments": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::post-comment.post-comment",
+      "mappedBy": "socialPost"
+    },
+    "approvalRequests": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::approval-request.approval-request",
+      "mappedBy": "socialPost"
+    },
+    "postMetadata": {
+      "type": "json",
+      "default": {}
+    },
+    "hashTags": {
+      "type": "json",
+      "default": []
+    },
+    "mentions": {
+      "type": "json",
+      "default": []
+    },
+    "linkPreview": {
+      "type": "json"
+    },
+    "publishingErrors": {
+      "type": "json",
+      "default": []
+    },
+    "isRecurring": {
+      "type": "boolean",
+      "default": false
+    },
+    "recurringRule": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::schedule-rule.schedule-rule"
+    },
+    "tenant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tenant.tenant",
+      "inversedBy": "socialPosts"
+    },
+    "externalIds": {
+      "type": "json",
+      "default": {}
+    },
+    "priority": {
+      "type": "enumeration",
+      "enum": ["low", "normal", "high", "urgent"],
+      "default": "normal"
+    },
+    "bestTimeToPost": {
+      "type": "datetime"
+    },
+    "engagementScore": {
+      "type": "decimal",
+      "default": 0
+    }
+  }
+}

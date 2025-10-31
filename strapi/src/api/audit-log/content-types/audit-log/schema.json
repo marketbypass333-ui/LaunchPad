@@ -1,0 +1,69 @@
+{
+  "kind": "collectionType",
+  "collectionName": "audit_logs",
+  "info": {
+    "singularName": "audit-log",
+    "pluralName": "audit-logs",
+    "displayName": "Audit Log",
+    "description": "System audit trail for compliance"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "action": {
+      "type": "string",
+      "required": true
+    },
+    "entityType": {
+      "type": "string",
+      "required": true
+    },
+    "entityId": {
+      "type": "string"
+    },
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "tenant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tenant.tenant"
+    },
+    "changes": {
+      "type": "json",
+      "default": {}
+    },
+    "ipAddress": {
+      "type": "string"
+    },
+    "userAgent": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "json",
+      "default": {}
+    },
+    "severity": {
+      "type": "enumeration",
+      "enum": ["info", "warning", "error", "critical"],
+      "default": "info"
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": ["authentication", "authorization", "content", "configuration", "data", "system"],
+      "default": "content"
+    },
+    "sessionId": {
+      "type": "string"
+    },
+    "result": {
+      "type": "enumeration",
+      "enum": ["success", "failure", "partial"],
+      "default": "success"
+    }
+  }
+}

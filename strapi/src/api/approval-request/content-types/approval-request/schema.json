@@ -1,0 +1,74 @@
+{
+  "kind": "collectionType",
+  "collectionName": "approval_requests",
+  "info": {
+    "singularName": "approval-request",
+    "pluralName": "approval-requests",
+    "displayName": "Approval Request",
+    "description": "Content approval requests"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "socialPost": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::social-post.social-post",
+      "inversedBy": "approvalRequests"
+    },
+    "workflow": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::approval-workflow.approval-workflow",
+      "inversedBy": "approvalRequests"
+    },
+    "currentStage": {
+      "type": "integer",
+      "default": 0
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["pending", "approved", "rejected", "cancelled", "expired"],
+      "default": "pending",
+      "required": true
+    },
+    "requester": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "approvers": {
+      "type": "json",
+      "default": []
+    },
+    "comments": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::post-comment.post-comment",
+      "mappedBy": "approvalRequest"
+    },
+    "dueDate": {
+      "type": "datetime"
+    },
+    "completedAt": {
+      "type": "datetime"
+    },
+    "priority": {
+      "type": "enumeration",
+      "enum": ["low", "normal", "high", "urgent"],
+      "default": "normal"
+    },
+    "history": {
+      "type": "json",
+      "default": []
+    },
+    "rejectionReason": {
+      "type": "text"
+    },
+    "changesRequested": {
+      "type": "json"
+    }
+  }
+}
