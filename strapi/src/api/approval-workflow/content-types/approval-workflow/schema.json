@@ -1,0 +1,67 @@
+{
+  "kind": "collectionType",
+  "collectionName": "approval_workflows",
+  "info": {
+    "singularName": "approval-workflow",
+    "pluralName": "approval-workflows",
+    "displayName": "Approval Workflow",
+    "description": "Multi-stage approval processes for content"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "stages": {
+      "type": "json",
+      "required": true,
+      "default": []
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "isDefault": {
+      "type": "boolean",
+      "default": false
+    },
+    "approvalRequests": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::approval-request.approval-request",
+      "mappedBy": "workflow"
+    },
+    "tenant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tenant.tenant",
+      "inversedBy": "approvalWorkflows"
+    },
+    "autoApprove": {
+      "type": "boolean",
+      "default": false
+    },
+    "autoApproveConditions": {
+      "type": "json"
+    },
+    "notificationSettings": {
+      "type": "json",
+      "default": {
+        "emailNotifications": true,
+        "slackNotifications": false,
+        "inAppNotifications": true
+      }
+    },
+    "deadlineHours": {
+      "type": "integer",
+      "default": 24
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "kind": "collectionType",
+  "collectionName": "campaign_analytics",
+  "info": {
+    "singularName": "campaign-analytics",
+    "pluralName": "campaign-analytics",
+    "displayName": "Campaign Analytics",
+    "description": "Aggregated analytics for campaigns"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "campaign": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::campaign.campaign",
+      "inversedBy": "campaignAnalytics"
+    },
+    "totalImpressions": {
+      "type": "biginteger",
+      "default": 0
+    },
+    "totalReach": {
+      "type": "biginteger",
+      "default": 0
+    },
+    "totalEngagements": {
+      "type": "biginteger",
+      "default": 0
+    },
+    "totalClicks": {
+      "type": "integer",
+      "default": 0
+    },
+    "totalShares": {
+      "type": "integer",
+      "default": 0
+    },
+    "totalComments": {
+      "type": "integer",
+      "default": 0
+    },
+    "totalLikes": {
+      "type": "integer",
+      "default": 0
+    },
+    "averageEngagementRate": {
+      "type": "decimal",
+      "default": 0
+    },
+    "averageClickThroughRate": {
+      "type": "decimal",
+      "default": 0
+    },
+    "bestPerformingPost": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::social-post.social-post"
+    },
+    "worstPerformingPost": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::social-post.social-post"
+    },
+    "platformBreakdown": {
+      "type": "json",
+      "default": {
+        "facebook": {},
+        "instagram": {},
+        "twitter": {},
+        "linkedin": {},
+        "tiktok": {}
+      }
+    },
+    "demographicInsights": {
+      "type": "json",
+      "default": {}
+    },
+    "timeSeriesData": {
+      "type": "json",
+      "default": []
+    },
+    "roiMetrics": {
+      "type": "json",
+      "default": {
+        "totalSpent": 0,
+        "totalRevenue": 0,
+        "roi": 0,
+        "costPerAcquisition": 0
+      }
+    },
+    "goalProgress": {
+      "type": "json",
+      "default": {
+        "impressions": 0,
+        "engagement": 0,
+        "clicks": 0,
+        "conversions": 0
+      }
+    },
+    "contentTypePerformance": {
+      "type": "json",
+      "default": {
+        "image": {},
+        "video": {},
+        "carousel": {},
+        "text": {}
+      }
+    },
+    "postingFrequencyAnalysis": {
+      "type": "json",
+      "default": {}
+    },
+    "audienceGrowth": {
+      "type": "json",
+      "default": []
+    },
+    "competitorComparison": {
+      "type": "json"
+    },
+    "sentimentTrend": {
+      "type": "json",
+      "default": []
+    },
+    "topHashtags": {
+      "type": "json",
+      "default": []
+    },
+    "lastCalculatedAt": {
+      "type": "datetime"
+    },
+    "calculationStatus": {
+      "type": "enumeration",
+      "enum": ["pending", "calculating", "completed", "error"],
+      "default": "pending"
+    }
+  }
+}

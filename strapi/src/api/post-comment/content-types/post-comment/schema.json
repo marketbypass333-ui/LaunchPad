@@ -1,0 +1,69 @@
+{
+  "kind": "collectionType",
+  "collectionName": "post_comments",
+  "info": {
+    "singularName": "post-comment",
+    "pluralName": "post-comments",
+    "displayName": "Post Comment",
+    "description": "Comments and collaboration notes on posts"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "content": {
+      "type": "text",
+      "required": true
+    },
+    "socialPost": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::social-post.social-post",
+      "inversedBy": "comments"
+    },
+    "approvalRequest": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::approval-request.approval-request",
+      "inversedBy": "comments"
+    },
+    "author": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "required": true
+    },
+    "parentComment": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::post-comment.post-comment"
+    },
+    "mentions": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "plugin::users-permissions.user"
+    },
+    "isInternal": {
+      "type": "boolean",
+      "default": true
+    },
+    "attachments": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": ["images", "files"]
+    },
+    "isEdited": {
+      "type": "boolean",
+      "default": false
+    },
+    "editedAt": {
+      "type": "datetime"
+    },
+    "reactions": {
+      "type": "json",
+      "default": []
+    }
+  }
+}

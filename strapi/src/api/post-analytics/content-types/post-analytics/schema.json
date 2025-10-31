@@ -1,0 +1,136 @@
+{
+  "kind": "collectionType",
+  "collectionName": "post_analytics",
+  "info": {
+    "singularName": "post-analytics",
+    "pluralName": "post-analytics",
+    "displayName": "Post Analytics",
+    "description": "Analytics data for social media posts"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "socialPost": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::social-post.social-post",
+      "inversedBy": "postAnalytics"
+    },
+    "platform": {
+      "type": "string",
+      "required": true
+    },
+    "impressions": {
+      "type": "biginteger",
+      "default": 0
+    },
+    "reach": {
+      "type": "biginteger",
+      "default": 0
+    },
+    "likes": {
+      "type": "integer",
+      "default": 0
+    },
+    "comments": {
+      "type": "integer",
+      "default": 0
+    },
+    "shares": {
+      "type": "integer",
+      "default": 0
+    },
+    "clicks": {
+      "type": "integer",
+      "default": 0
+    },
+    "saves": {
+      "type": "integer",
+      "default": 0
+    },
+    "videoViews": {
+      "type": "biginteger",
+      "default": 0
+    },
+    "videoCompletionRate": {
+      "type": "decimal"
+    },
+    "engagementRate": {
+      "type": "decimal",
+      "default": 0
+    },
+    "clickThroughRate": {
+      "type": "decimal",
+      "default": 0
+    },
+    "demographics": {
+      "type": "json",
+      "default": {
+        "ageGroups": {},
+        "genders": {},
+        "countries": {},
+        "cities": {}
+      }
+    },
+    "hourlyMetrics": {
+      "type": "json",
+      "default": []
+    },
+    "sentimentAnalysis": {
+      "type": "json",
+      "default": {
+        "positive": 0,
+        "neutral": 0,
+        "negative": 0
+      }
+    },
+    "topComments": {
+      "type": "json",
+      "default": []
+    },
+    "referralSources": {
+      "type": "json",
+      "default": {}
+    },
+    "deviceBreakdown": {
+      "type": "json",
+      "default": {
+        "mobile": 0,
+        "desktop": 0,
+        "tablet": 0
+      }
+    },
+    "conversionRate": {
+      "type": "decimal"
+    },
+    "conversions": {
+      "type": "integer",
+      "default": 0
+    },
+    "revenue": {
+      "type": "decimal"
+    },
+    "costPerClick": {
+      "type": "decimal"
+    },
+    "costPerEngagement": {
+      "type": "decimal"
+    },
+    "lastUpdated": {
+      "type": "datetime"
+    },
+    "dataCollectionStatus": {
+      "type": "enumeration",
+      "enum": ["pending", "collecting", "completed", "error"],
+      "default": "pending"
+    },
+    "externalAnalyticsId": {
+      "type": "string"
+    },
+    "rawData": {
+      "type": "json"
+    }
+  }
+}

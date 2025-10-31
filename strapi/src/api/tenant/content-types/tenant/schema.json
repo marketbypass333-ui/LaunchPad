@@ -1,0 +1,141 @@
+{
+  "kind": "collectionType",
+  "collectionName": "tenants",
+  "info": {
+    "singularName": "tenant",
+    "pluralName": "tenants",
+    "displayName": "Tenant",
+    "description": "Multi-tenant organization management"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 255
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true
+    },
+    "domain": {
+      "type": "string",
+      "unique": true
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "settings": {
+      "type": "json",
+      "default": {
+        "timezone": "UTC",
+        "dateFormat": "YYYY-MM-DD",
+        "timeFormat": "HH:mm",
+        "currency": "USD",
+        "language": "en"
+      }
+    },
+    "subscription": {
+      "type": "json",
+      "default": {
+        "plan": "free",
+        "status": "active",
+        "startDate": null,
+        "endDate": null,
+        "limits": {
+          "users": 5,
+          "socialAccounts": 3,
+          "postsPerMonth": 100,
+          "campaigns": 5,
+          "storage": 5368709120
+        }
+      }
+    },
+    "billingInfo": {
+      "type": "json",
+      "private": true,
+      "default": {}
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "socialAccounts": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::social-account.social-account",
+      "mappedBy": "tenant"
+    },
+    "campaigns": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::campaign.campaign",
+      "mappedBy": "tenant"
+    },
+    "socialPosts": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::social-post.social-post",
+      "mappedBy": "tenant"
+    },
+    "approvalWorkflows": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::approval-workflow.approval-workflow",
+      "mappedBy": "tenant"
+    },
+    "webhookSubscriptions": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::webhook-subscription.webhook-subscription",
+      "mappedBy": "tenant"
+    },
+    "apiKeys": {
+      "type": "json",
+      "private": true,
+      "default": []
+    },
+    "features": {
+      "type": "json",
+      "default": {
+        "analytics": true,
+        "scheduling": true,
+        "approvals": false,
+        "aiSuggestions": false,
+        "customBranding": false
+      }
+    },
+    "usage": {
+      "type": "json",
+      "default": {
+        "currentUsers": 0,
+        "currentSocialAccounts": 0,
+        "postsThisMonth": 0,
+        "storageUsed": 0
+      }
+    },
+    "contactEmail": {
+      "type": "email"
+    },
+    "contactPhone": {
+      "type": "string"
+    },
+    "address": {
+      "type": "json"
+    },
+    "brandColors": {
+      "type": "json",
+      "default": {
+        "primary": "#3b82f6",
+        "secondary": "#10b981"
+      }
+    }
+  }
+}

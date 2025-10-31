@@ -1,0 +1,116 @@
+{
+  "kind": "collectionType",
+  "collectionName": "social_accounts",
+  "info": {
+    "singularName": "social-account",
+    "pluralName": "social-accounts",
+    "displayName": "Social Account",
+    "description": "Connected social media accounts"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "platform": {
+      "type": "enumeration",
+      "enum": ["facebook", "instagram", "twitter", "linkedin", "tiktok", "youtube", "pinterest"],
+      "required": true
+    },
+    "accountName": {
+      "type": "string",
+      "required": true
+    },
+    "accountId": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "username": {
+      "type": "string"
+    },
+    "profileUrl": {
+      "type": "string"
+    },
+    "profileImage": {
+      "type": "string"
+    },
+    "accessToken": {
+      "type": "password",
+      "required": true,
+      "private": true
+    },
+    "refreshToken": {
+      "type": "password",
+      "private": true
+    },
+    "tokenExpiresAt": {
+      "type": "datetime"
+    },
+    "accountMetadata": {
+      "type": "json",
+      "default": {}
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "lastSyncedAt": {
+      "type": "datetime"
+    },
+    "syncStatus": {
+      "type": "enumeration",
+      "enum": ["idle", "syncing", "success", "error"],
+      "default": "idle"
+    },
+    "syncErrors": {
+      "type": "json",
+      "default": []
+    },
+    "permissions": {
+      "type": "json",
+      "default": []
+    },
+    "rateLimits": {
+      "type": "json",
+      "default": {}
+    },
+    "tenant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tenant.tenant",
+      "inversedBy": "socialAccounts"
+    },
+    "connectedBy": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "pageId": {
+      "type": "string"
+    },
+    "businessAccountId": {
+      "type": "string"
+    },
+    "followerCount": {
+      "type": "integer",
+      "default": 0
+    },
+    "followingCount": {
+      "type": "integer",
+      "default": 0
+    },
+    "postsCount": {
+      "type": "integer",
+      "default": 0
+    },
+    "verificationStatus": {
+      "type": "enumeration",
+      "enum": ["unverified", "verified", "business"],
+      "default": "unverified"
+    },
+    "webhookUrl": {
+      "type": "string"
+    }
+  }
+}
